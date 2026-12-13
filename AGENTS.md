@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Calculation maths stays pure and UI-free in `src/lib/engine.ts` (HEI) and `src/lib/carbon-engine.ts` (embodied carbon); pages and AI only read their outputs. Why: results must be deterministic and testable.
+- Baseline cell data in `src/lib/cells.ts` is frozen; scenario and takeoff edits live in `src/hooks/use-scenario.tsx`. Why: the baseline must stay immutable.
+- AI runs only through the server route `src/routes/api/climate-advice.ts` (model call in `src/lib/climate-advice.server.ts`); its output is schema-checked and discarded via `containsForbidden` in `src/lib/advice.ts`, falling back to `buildRuleBasedAdvice`. Why: keys stay server-side and unsafe output never reaches users.
+- Wrap every panel in `Panel` from `src/components/panel.tsx`, which renders the mandatory disclaimer. Why: the disclaimer must appear on every panel, table and result.
+- Tests for the engines and the advice safety rules live in `src/test/`; run `bunx vitest run`.

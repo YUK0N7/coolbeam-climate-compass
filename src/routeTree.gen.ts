@@ -10,33 +10,92 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CarbonRouteImport } from './routes/carbon'
+import { Route as CopilotRouteImport } from './routes/copilot'
+import { Route as HeatRouteImport } from './routes/heat'
+import { Route as OverviewRouteImport } from './routes/overview'
+import { Route as ApiClimateAdviceRouteImport } from './routes/api/climate-advice'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CarbonRoute = CarbonRouteImport.update({
+  id: '/carbon',
+  path: '/carbon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CopilotRoute = CopilotRouteImport.update({
+  id: '/copilot',
+  path: '/copilot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeatRoute = HeatRouteImport.update({
+  id: '/heat',
+  path: '/heat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OverviewRoute = OverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClimateAdviceRoute = ApiClimateAdviceRouteImport.update({
+  id: '/api/climate-advice',
+  path: '/api/climate-advice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/carbon': typeof CarbonRoute
+  '/copilot': typeof CopilotRoute
+  '/heat': typeof HeatRoute
+  '/overview': typeof OverviewRoute
+  '/api/climate-advice': typeof ApiClimateAdviceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/carbon': typeof CarbonRoute
+  '/copilot': typeof CopilotRoute
+  '/heat': typeof HeatRoute
+  '/overview': typeof OverviewRoute
+  '/api/climate-advice': typeof ApiClimateAdviceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/carbon': typeof CarbonRoute
+  '/copilot': typeof CopilotRoute
+  '/heat': typeof HeatRoute
+  '/overview': typeof OverviewRoute
+  '/api/climate-advice': typeof ApiClimateAdviceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/carbon' | '/copilot' | '/heat' | '/overview' | '/api/climate-advice'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    '/' | '/carbon' | '/copilot' | '/heat' | '/overview' | '/api/climate-advice'
+  id:
+    | '__root__'
+    | '/'
+    | '/carbon'
+    | '/copilot'
+    | '/heat'
+    | '/overview'
+    | '/api/climate-advice'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CarbonRoute: typeof CarbonRoute
+  CopilotRoute: typeof CopilotRoute
+  HeatRoute: typeof HeatRoute
+  OverviewRoute: typeof OverviewRoute
+  ApiClimateAdviceRoute: typeof ApiClimateAdviceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +107,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/carbon': {
+      id: '/carbon'
+      path: '/carbon'
+      fullPath: '/carbon'
+      preLoaderRoute: typeof CarbonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/copilot': {
+      id: '/copilot'
+      path: '/copilot'
+      fullPath: '/copilot'
+      preLoaderRoute: typeof CopilotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heat': {
+      id: '/heat'
+      path: '/heat'
+      fullPath: '/heat'
+      preLoaderRoute: typeof HeatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/overview': {
+      id: '/overview'
+      path: '/overview'
+      fullPath: '/overview'
+      preLoaderRoute: typeof OverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/climate-advice': {
+      id: '/api/climate-advice'
+      path: '/api/climate-advice'
+      fullPath: '/api/climate-advice'
+      preLoaderRoute: typeof ApiClimateAdviceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CarbonRoute: CarbonRoute,
+  CopilotRoute: CopilotRoute,
+  HeatRoute: HeatRoute,
+  OverviewRoute: OverviewRoute,
+  ApiClimateAdviceRoute: ApiClimateAdviceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
